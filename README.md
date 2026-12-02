@@ -77,6 +77,7 @@ TODO
 | `<Space>no` | NERDTree 聚焦当前文件 |
 | `<Space>nm` | NERDTree 镜像同步 |
 | `<Space>nt` | 切换 NERDTree |
+| `<Space>gb` | 开关光标所在行的 Git blame |
 | `<Space>ha` | 清除错误标记 |
 
 ---

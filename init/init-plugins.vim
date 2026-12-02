@@ -179,6 +179,11 @@ if index(g:bundle_group, 'basic') >= 0
 	" Git 支持
 	Plug 'tpope/vim-fugitive'
 
+	" 光标所在行显示作者、相对提交日期和提交摘要
+	Plug 'fmflurry/vim-git-blame'
+	let g:git_blame_format = '%an · %ar · %s'
+	noremap <silent><space>gb :GitBlameToggle<cr>
+
 	" 使用 ALT+E 来选择窗口
 	nmap <m-e> <Plug>(choosewin)
 
@@ -395,7 +400,7 @@ if index(g:bundle_group, 'nerdtree') >= 0
 	let g:NERDTreeShowLineNumbers = 1        " 显示行号
 	let g:NERDTreeAutoCenter = 1             " 打开文件时居中显示
 	let g:NERDTreeShowHidden = 1             " 显示隐藏文件
-	let g:NERDTreeWinSize = 20               " 设置宽度为20
+	let g:NERDTreeWinSize = 30               " 设置宽度为20
 	let g:NERDTreeIgnore = ['\.pyc','\~$','\.swp'] " 忽略这些文件
 	let g:NERDTreeShowBookmarks = 2          " 打开时显示书签
 	let g:nerdtree_tabs_open_on_console_startup = 1 " 终端启动时共享NERDTree
@@ -412,7 +417,8 @@ if index(g:bundle_group, 'nerdtree') >= 0
 	autocmd TabEnter * if !exists('t:NERDTreeBufName') | NERDTreeMirror | wincmd p | endif
 
 	" 当只剩 NERDTree 窗口时自动关闭 vim
-	autocmd BufEnter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
+	" 用 feedkeys 延迟执行 quit：Vim 9.0.907+ 禁止在 BufEnter 里直接改窗口布局（E1312）
+	autocmd BufEnter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | call feedkeys(":quit\<CR>:\<BS>", 'n') | endif
 
 	" 如果没有打开文件，自动打开 NERDTree
 	autocmd VimEnter * if !argc() | NERDTree | endif
@@ -612,7 +618,7 @@ if index(g:bundle_group, 'lsp') >= 0 && has('patch-9.0.0438')
 			\ 'java.eclipse.downloadSources': v:true,
 			\ 'suggest.noselect': v:false,
 			\ 'suggest.enablePreselect': v:true,
-			\ 'coc.preferences.jumpCommand': 'tabnew',
+			\ 'coc.preferences.jumpCommand': 'tab drop',
 			\ }
 	endif
 	
@@ -650,9 +656,8 @@ if index(g:bundle_group, 'lsp') >= 0 && has('patch-9.0.0438')
 	inoremap <silent><expr> <c-space> coc#refresh()
 	
 	" ---- 跳转 ----
-	" gd: 跳转到定义（新标签页，由 coc.preferences.jumpCommand 控制）
-	" gy: 跳转到类型定义（新标签页）
-	" gi: 跳转到实现（新标签页）
+	" gd/gy/gi: 跳转定义/类型定义/实现，打开方式由 coc.preferences.jumpCommand 决定
+	" tab drop：同文件原地跳转，已打开的文件切过去，未打开的文件才开新标签
 	" gr: 查看所有引用（当前窗口）
 	nmap <silent> gd <Plug>(coc-definition)
 	nmap <silent> gy <Plug>(coc-type-definition)

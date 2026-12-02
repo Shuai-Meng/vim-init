@@ -41,8 +41,9 @@ set ttimeoutlen=50
 " 显示光标位置
 set ruler
 
-" 显示相对行号，方便上下移动
-set relativenumber
+" 显示绝对行号
+set number
+set norelativenumber
 
 " 高亮当前行
 set cursorline
@@ -171,11 +172,19 @@ if has('folding')
 	" 允许代码折叠
 	set foldenable
 
-	" 代码折叠默认使用缩进
+	" 代码折叠默认使用缩进（C/Python 等方法体都能折叠）
 	set fdm=indent
 
-	" 默认打开所有缩进
-	set foldlevel=99
+	" 打开文件时默认折叠所有方法/函数
+	set foldlevel=0
+
+	" 上面是窗口级选项，新窗口会继承当前窗口的设置（tagbar 窗口是
+	" nofoldenable、旧窗口可能还是 foldlevel=99），这里按文件类型兜底，
+	" 只作用于真实文件，跳过 tagbar/nerdtree/help/quickfix 等特殊缓冲区。
+	augroup VimInitFold
+		au!
+		au FileType * if &buftype ==# '' | setlocal foldenable foldlevel=0 | endif
+	augroup END
 endif
 
 
