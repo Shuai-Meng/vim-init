@@ -185,6 +185,7 @@ TODO
 | `Alt+P` | LeaderF 标签列表 |
 | `Alt+n` | LeaderF Buffer 列表 |
 | `Alt+m` | LeaderF Tag 列表 |
+| `<Space>ch` | Coc 查看当前方法的调用方 |
 
 ---
 

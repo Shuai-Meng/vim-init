@@ -621,6 +621,8 @@ if index(g:bundle_group, 'lsp') >= 0 && has('patch-9.0.0438')
 			\ 'coc.preferences.jumpCommand': 'tab drop',
 			\ }
 	endif
+	let g:coc_user_config = get(g:, 'coc_user_config', {})
+	let g:coc_user_config['callHierarchy.openCommand'] = 'tab drop'
 	
 	" ---- Tab 补全导航 ----
 	" Tab/S-Tab 在补全菜单中上下导航
@@ -663,6 +665,7 @@ if index(g:bundle_group, 'lsp') >= 0 && has('patch-9.0.0438')
 	nmap <silent> gy <Plug>(coc-type-definition)
 	nmap <silent> gi <Plug>(coc-implementation)
 	nmap <silent> gr <Plug>(coc-references)
+	nnoremap <silent> <space>ch :call CocAction('showIncomingCalls')<CR>
 	
 	" K: 显示文档/悬浮窗口
 	nnoremap <silent> K :call <SID>show_doc()<CR>
