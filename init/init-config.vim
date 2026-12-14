@@ -143,7 +143,12 @@ if !exists(":DiffOrig")
           \ | wincmd p | diffthis
 endif
 
+set autoread
 
+augroup ExternalFileReload
+    autocmd!
+    autocmd FocusGained,BufEnter,CursorHold * checktime
+augroup END
 
 "----------------------------------------------------------------------
 " 文件类型微调
